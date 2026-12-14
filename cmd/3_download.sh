@@ -47,7 +47,7 @@ source=nr
 curl -s ftp://ftp.ncbi.nlm.nih.gov/blast/db/ \
     | grep '[^ ]*.gz$' -o \
     | grep ^$source \
-    | xargs -P 8 -I {} wget -qN --retry-on-http-error=503 https://ftp.ncbi.nlm.nih.gov/blast/db/{} -P protein/$source
+    | xargs -P 8 -I {} wget -qN --tries=5 --waitretry=5 --retry-on-http-error=429,500,502,503,504 https://ftp.ncbi.nlm.nih.gov/blast/db/{} -P protein/$source
 
 for file in protein/$source/*.tar.gz; do tar -xf $file -C protein/$source; done
 rm -rf protein/$source/*.tar.gz

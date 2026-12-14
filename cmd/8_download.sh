@@ -26,7 +26,7 @@ for taxonomy in assembly.group.unique():
 "
 
 find plus/faa -maxdepth 1 -name '*.id' | sort | xargs -P 8 -I {} bash -c '
-    wget -i ${1} -qN --retry-on-http-error=503 -P ${1%.id};
+    wget -i ${1} -qN --tries=5 --waitretry=5 --retry-on-http-error=429,500,502,503,504 -P ${1%.id};
     find ${1%.id} -maxdepth 1 -name "*.faa.gz" | xargs cat | gzip -d > ${1%.id}.faa;
 ' - {}
 ## ----------------------------------------------------------------------------------------------------

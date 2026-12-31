@@ -43,6 +43,7 @@ for ko in ko_full:
 
 echo "Downloading nr ..."
 ## ----------------------------------------------------------------------------------------------------
+ulimit -Sn 32768
 source=nr
 curl -s ftp://ftp.ncbi.nlm.nih.gov/blast/db/ \
     | grep '[^ ]*.gz$' -o \

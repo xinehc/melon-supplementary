@@ -55,30 +55,25 @@ rm -rf protein/$source/*.tar.gz
 
 cd protein/nr
 blastdbcmd -db nr -target_only -taxids 2157 > ../nr.archaea.fa
-blastdbcmd -db nr -target_only -taxids 2157 -outfmt '%a@%o' > ../nr.archaea.id
-
 blastdbcmd -db nr -target_only -taxids 2 > ../nr.bacteria.fa
-blastdbcmd -db nr -target_only -taxids 2 -outfmt '%a@%o' > ../nr.bacteria.id
-cd ../..
 
-python -c "
-from collections import defaultdict
+blastdbcmd -db nr -taxids 2,2157 -outfmt $'%a\t%o\t%K' | python -c "
+import sys
+from itertools import groupby
 
-oid = defaultdict(set)
-with open('protein/nr.archaea.id') as f:
-    for line in f:
-        ls = line.rstrip().split('@')
-        oid[ls[-1]].add(ls[0])
+target = {'Bacteria', 'Archaea'}
+known = target | {'Eukaryota', 'Viruses'}
 
-accession = set()
-with open('protein/nr.bacteria.id') as f:
-    for line in f:
-        ls = line.rstrip().split('@')
-        if ls[-1] in oid:
-            accession.add(ls[0])
-            accession.update(oid.get(ls[-1]))
+with open('../nr.shared.id', 'w') as w:
+    rows = (line.rstrip('\n').split('\t') for line in sys.stdin)
+    for oid, group in groupby(rows, key=lambda x: x[1]):
+        group = list(group)
+        domains = {x[2] for x in group} & known
 
-with open('protein/nr.shared.id', 'w') as w:
-    w.write('\n'.join(accession) + '\n')
+        if len(domains) > 1:
+            for acc, _, domain in group:
+                if domain in target:
+                    w.write(acc + '\n')
 "
+cd ../..
 ## ----------------------------------------------------------------------------------------------------

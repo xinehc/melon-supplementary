@@ -1,5 +1,3 @@
-ulimit -n 65536
-
 ## download necessary files
 bash cmd/1_download.sh
 bash cmd/2_download.sh

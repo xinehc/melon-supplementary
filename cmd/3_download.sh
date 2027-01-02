@@ -72,8 +72,7 @@ with open('../nr.shared.id', 'w') as w:
 
         if len(domains) > 1:
             for acc, _, domain in group:
-                if domain in target:
-                    w.write(acc + '\n')
+                w.write(acc + '\n')
 "
 cd ../..
 ## ----------------------------------------------------------------------------------------------------

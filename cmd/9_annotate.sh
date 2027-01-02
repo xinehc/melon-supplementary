@@ -26,12 +26,17 @@ from collections import defaultdict
 from tqdm.contrib.concurrent import process_map
 from tqdm import tqdm
 
+with open('protein/nr.shared.id') as f:
+    shared_accession = {line.rstrip() for line in f}
+
 def parse_file(file):
     lines = []
     with open(file) as f:
         for line in f:
             if line[0] != '#':
                 ls = line.rstrip().split(maxsplit=22)
+                if ls[0] in shared_accession:
+                    continue
                 if (ks := ko.get(ls[3])) is not None:
                     if (
                         ks['score_type'] == 'full' and float(ls[7]) > float(ks['threshold']) or

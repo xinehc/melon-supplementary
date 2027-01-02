@@ -10,7 +10,7 @@ assembly = pd.read_table('assembly/assembly_summary_refseq.txt', skiprows=1, low
 assembly = assembly[assembly['ftp_path'] != 'na']
 
 assembly.loc[(assembly.organism_name.str.contains('Homo sapiens')) & (assembly.refseq_category == 'reference genome'), 'group'] = 'human'
-assembly = assembly[assembly.group.isin({'plant', 'fungi', 'protozoa', 'human'})]
+assembly = assembly[assembly.group.isin({'fungi', 'protozoa', 'viral', 'plant', 'human'})]
 assembly = assembly[assembly.assembly_level.isin({'Chromosome', 'Complete Genome'})]
 assembly['faa'] = assembly['ftp_path'] + assembly['ftp_path'].str.split('/').str.get(-2) + '_protein.faa.gz'
 

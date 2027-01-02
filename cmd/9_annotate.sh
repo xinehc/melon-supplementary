@@ -102,5 +102,5 @@ echo "Compressing ..."
 mkdir -p database
 cp nucl/metadata.tsv nucl/nucl.bacteria*.fa nucl/nucl.archaea*.fa database
 cat plus/plus_rep_seq.fasta prot/prot.fa | seqkit sort --quiet | seqkit shuffle -s 0 --quiet > database/prot.fa
-tar --sort=name -zcf database.tar.gz database
+tar --sort=name -I 'pigz --best -n -p 32' -cf database.tar.gz database
 ## ----------------------------------------------------------------------------------------------------

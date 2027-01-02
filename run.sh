@@ -1,3 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 ## download necessary files
 bash cmd/1_download.sh
 bash cmd/2_download.sh
